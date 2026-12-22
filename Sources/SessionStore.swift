@@ -61,7 +61,7 @@ final class SessionStore: ObservableObject {
             let res: LoginResponse = try await api.post("login", body: [
                 "email": email,
                 "password": password,
-                "client": "ios"
+                "client": "web"
             ], auth: false)
             token = res.token
             api.token = res.token
@@ -85,7 +85,7 @@ final class SessionStore: ObservableObject {
                 "nickname": nickname,
                 "password": password,
                 "inviteCode": inviteCode,
-                "client": "ios"
+                "client": "web"
             ], auth: false)
             if res.pending == true || res.token == nil {
                 errorMessage = res.message ?? res.title ?? "注册申请已提交，请前往官网或 Telegram 完成验证"
